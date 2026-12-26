@@ -1,0 +1,90 @@
+---
+// The first screen: who this is, "Résumé" written by the pen, and the video résumé next to it.
+import Player from './Player.astro';
+import { loadContent } from '../lib/content';
+import { plot } from '../lib/hershey';
+
+const { person } = loadContent();
+const file = `${person.name.replace(/\s+/g, '-')}-resume.pdf`;
+const [first, ...rest] = person.name.split(' ');
+
+// The pen's letters have no accents, so the two of "Résumé" are added by hand, each after its e.
+const strokes: { d: string; len: number }[] = [];
+let x = 0;
+for (const [letter, accent] of [['R'], ['e', '´'], ['s'], ['u'], ['m'], ['e', '´']]) {
+  const { width, strokes: parts } = plot(letter);
+  const move = (points: number[][]) => `M${points.map(([px, py]) => `${px + x} ${py}`).join(' ')}`;
+  strokes.push(...parts.map((s) => ({ d: move(s.points), len: s.len })));
+  if (accent) strokes.push({ d: `M${x + width / 2 - 0.5} 7L${x + width / 2 + 4} 2`, len: 7 });
+  x += width;
+}
+// Every stroke starts when the one before it is finished.
+const total = strokes.reduce((sum, s) => sum + s.len, 0);
+let at = 0;
+const timed = strokes.map((s) => { const start = at / total; at += s.len; return { ...s, start, share: s.len / total }; });
+---
+<section class="opening no-print">
+  <div class:list={['wrap', 'grid', { alone: !person.videoResume }]}>
+    <div class="who">
+      <h1><span>{first}</span> <span>{rest.join(' ')}</span></h1>
+      <p class="kind">
+        <span class="sr-only">Résumé</span>
+        <svg viewBox={`-1 0 ${x + 2} 30`} fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          {timed.map((s) => <path d={s.d} pathLength="1" style={`--at:${s.start.toFixed(3)};--share:${s.share.toFixed(3)}`} />)}
+        </svg>
+      </p>
+      <p class="tagline">{person.tagline}</p>
+    </div>
+    {person.videoResume && (
+      <div class="film" id="video"><Player url={person.videoResume} title="Video résumé" /></div>
+    )}
+    <div class="actions">
+      <a class="btn" href="#written">Read my résumé</a>
+      <a class="btn ghost" href="/resume.pdf" download={file}>Download PDF</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: 1fr auto auto 1fr; gap: 0 clamp(28px, 4.5vw, 72px);
+    min-height: min(calc(100svh - 120px), 780px); padding-block: 24px;
+  }
+  .who { grid-row: 2; container-type: inline-size; }
+  .actions { grid-row: 3; margin-top: clamp(22px, 2.6vw, 36px); }
+  .film { grid-area: 1 / 2 / -1 / 3; align-self: center; min-width: 0; scroll-margin-top: 96px; }
+  .alone { grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: min(26cqi, 9.5rem, 24svh); line-height: .88; letter-spacing: -.022em; }
+  h1 span { display: block; }
+  .kind { margin-top: clamp(16px, 4cqi, 28px); color: var(--p2); }
+  .kind svg { width: min(54cqi, 300px); height: auto; overflow: visible; }
+  .kind path { stroke-dasharray: 1.02; animation: write calc(var(--share) * 1.7s) calc(.35s + var(--at) * 1.7s) linear both; }
+  @keyframes write { from { stroke-dashoffset: 1.02; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+  .tagline { margin-top: clamp(14px, 3cqi, 22px); font-size: clamp(1.125rem, 4.2cqi, 1.4rem); line-height: 1.45; max-width: 26em; }
+
+  @media (max-width: 960px) {
+    /* Phones and small tablets: name, video, then the two buttons, on one middle line. */
+    .grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; align-content: space-evenly; gap: 24px; min-height: calc(100svh - 64px); padding-block: 16px 24px; text-align: center; }
+    .who, .actions, .film { grid-area: auto; }
+    .film { width: 100%; max-width: 640px; margin-inline: auto; text-align: left; }
+    h1 { font-size: min(25cqi, 8rem, 15svh); }
+    .kind svg { width: min(44cqi, 220px); margin-inline: auto; }
+    .tagline { margin-inline: auto; text-wrap: balance; }
+    .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 460px; margin: 0 auto; }
+    .actions .btn { padding-inline: 10px; }
+  }
+  @media (max-width: 960px) and (max-height: 720px) {
+    .grid { gap: 14px; padding-block: 8px 14px; }
+    h1 { font-size: min(23cqi, 12svh); }
+    .kind { margin-top: 10px; }
+    .kind svg { width: 118px; }
+    .tagline { margin-top: 8px; font-size: 1.0625rem; line-height: 1.35; }
+    .actions .btn { min-height: 44px; padding-block: 9px 7px; }
+  }
+  /* A phone held sideways: the words and the video side by side. */
+  @media (max-width: 960px) and (max-height: 560px) and (orientation: landscape) {
+    .grid { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto auto; gap: 14px 24px; }
+    .film { grid-area: 1 / 2 / 3 / 3; align-self: center; }
+    h1 { font-size: min(24cqi, 20svh); }
+  }
+</style>

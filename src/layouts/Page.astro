@@ -1,0 +1,77 @@
+---
+// Everything around the content: head, colours, letters, icon and theme, with the header and the footer.
+import latinFont from '../assets/fonts/anek-latin-subset.woff2?url';
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/smooth-scroll.css';
+import tokens from '../styles/tokens.css?raw';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { loadContent } from '../lib/content';
+import { pointerCss } from '../lib/pointer';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  jsonLd?: Record<string, unknown>;
+  noindex?: boolean;
+}
+const { title, description, path = '/', jsonLd, noindex = false } = Astro.props;
+const { person, site } = loadContent();
+const here = (to: string) => new URL(to, Astro.site).href;
+const canonical = here(path);
+const image = here('/og/home.png');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={person.name} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={person.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f8f3e7" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#13205a" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    {site.logo ? <link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96" /> : <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />}
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap.xml" />
+    <link rel="preload" as="font" type="font/woff2" href={latinFont} crossorigin />
+    <style is:inline set:html={pointerCss(tokens)} />
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        root.classList.add('js');
+        try {
+          const theme = localStorage.getItem('theme');
+          if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+        } catch {}
+      })();
+    </script>
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import '../effects/chrome';
+    </script>
+  </body>
+</html>

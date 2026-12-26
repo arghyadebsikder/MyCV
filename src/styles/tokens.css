@@ -1,0 +1,53 @@
+/* One place for colour, type and spacing. Light = deep blue ink on warm white paper. Dark = the same sheet inverted: warm white ink on deep blue. */
+:root {
+  color-scheme: light;
+  --bg: #f8f3e7;
+  --grid: #e9e1cd;
+  --sheet: #fffdf8;
+  --ink: #14204f;
+  --p1: #1f35b5;       /* pen 1: links, buttons, drawn lines */
+  --p2: #c2311f;       /* pen 2: only things that are live or current */
+  --graphite: #565e7e;
+  --on-p1: #fffdf8;
+  --edge: #14204f;
+
+  --font: 'Anek', 'Anek Bangla', system-ui, sans-serif;
+  --cell: 32px;
+  --pad: clamp(18px, 4.4vw, 64px);
+  --wide: 1312px;
+  --gap-section: clamp(88px, 12vw, 176px);
+  --radius: 5px;
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #13205a;
+  --grid: #213076;
+  --sheet: #1b2a6b;
+  --ink: #fbf6e9;
+  --p1: #fbebc8;
+  --p2: #ff9b83;
+  --graphite: #bac3e6;
+  --on-p1: #13205a;
+  --edge: #bac3e6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #13205a;
+    --grid: #213076;
+    --sheet: #1b2a6b;
+    --ink: #fbf6e9;
+    --p1: #fbebc8;
+    --p2: #ff9b83;
+    --graphite: #bac3e6;
+    --on-p1: #13205a;
+    --edge: #bac3e6;
+  }
+}
+
+@media (max-width: 720px) {
+  :root { --cell: 24px; }
+}

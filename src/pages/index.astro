@@ -1,0 +1,28 @@
+---
+import Page from '../layouts/Page.astro';
+import Opening from '../components/Opening.astro';
+import Written from '../components/Written.astro';
+import { loadContent } from '../lib/content';
+import { personData } from '../lib/person';
+import { sentenceList } from '../lib/format';
+
+const { person, projects, skills, updated } = loadContent();
+const who = `${person.name}${person.nameBangla ? ` (${person.nameBangla})` : ''}`;
+const description = [
+  `${person.videoResume ? 'Video and written résumé' : 'Résumé'} of ${who}${person.university ? `, ${person.university}` : ''}.`,
+  projects.length ? `Projects: ${sentenceList(projects.slice(0, 3).map((p) => p.title))}.` : '',
+  skills.length ? 'Education, contest results and skills, with a PDF to download.' : '',
+].filter(Boolean).join(' ');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  name: `Résumé of ${person.name}`,
+  url: Astro.site!.href,
+  dateModified: updated,
+  mainEntity: await personData(`${who}. ${person.tagline}`),
+};
+---
+<Page title={`Résumé of ${person.name} | CV and video résumé`} description={description} jsonLd={jsonLd}>
+  <Opening />
+  <Written />
+</Page>

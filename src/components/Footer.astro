@@ -1,0 +1,33 @@
+---
+// How to write to me, and the way to the portfolio.
+import Mail from './Mail.astro';
+import { loadContent } from '../lib/content';
+import { formatDate } from '../lib/format';
+import { link } from '../lib/link';
+
+const { site, links, updated } = loadContent();
+---
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Write to me</h2>
+    <Mail />
+    <div class="end">
+      <p>The projects, results and certificates behind this résumé are on my portfolio.</p>
+      <a class="btn" {...link(site.url)}>See my portfolio</a>
+    </div>
+    <div class="foot-links">
+      <ul class="links" aria-label="Profiles">
+        {links.map((l) => <li><a {...link(l.url, 'me')}>{l.label}</a></li>)}
+      </ul>
+      <p class="muted">Last updated <time datetime={updated}>{formatDate(updated)}</time>.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot { margin-top: var(--gap-section); padding-bottom: 40px; }
+  .end { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; font-size: 1.15em; }
+  .end p { max-width: 38ch; }
+  .foot-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 40px; margin-top: clamp(40px, 6vw, 80px); padding-top: 18px; border-top: 1.5px solid var(--ink); }
+  @media (max-width: 560px) { .end .btn { width: 100%; } }
+</style>

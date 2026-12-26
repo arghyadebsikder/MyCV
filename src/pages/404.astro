@@ -1,0 +1,21 @@
+---
+import Page from '../layouts/Page.astro';
+import { loadContent } from '../lib/content';
+import { link } from '../lib/link';
+
+const { person, site } = loadContent();
+---
+<Page path="/404/" noindex title={`Page not found | ${person.name}`} description="This page does not exist.">
+  <div class="wrap page-head">
+    <h1>This page is not here</h1>
+    <p>This website holds only the résumé of {person.name}. Everything else is on the portfolio.</p>
+    <div class="actions">
+      <a class="btn" href="/">Open the résumé</a>
+      <a class="btn ghost" {...link(site.url)}>See the portfolio</a>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .actions { margin-top: 28px; }
+</style>

@@ -1,0 +1,27 @@
+---
+// The email address in large letters with its "Copy email" button. The button is in src/effects/copy.ts.
+import { loadContent } from '../lib/content';
+
+const { person } = loadContent();
+---
+<p class="mail">
+  <a href={`mailto:${person.email}`}>{person.email.split('@')[0]}<wbr />@{person.email.split('@')[1]}</a>
+  <button class="btn ghost small copy" type="button" data-copy={person.email} hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path class="icon-copy" d="M9 9h11v11H9zM5 15H4V4h11v1" /><path class="icon-tick" d="M4 13l5 5L20 6" /></svg>
+    <span data-copy-label>Copy email</span>
+  </button>
+</p>
+
+<script>
+  import '../effects/copy';
+</script>
+
+<style>
+  .mail { max-width: none; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin: clamp(20px, 3vw, 36px) 0 clamp(32px, 5vw, 64px); }
+  .mail a { font-weight: 700; font-stretch: 85%; font-size: clamp(1.45rem, 5.2vw, 3.75rem); line-height: 1.15; overflow-wrap: anywhere; }
+  .copy svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .copy .icon-tick { stroke-dasharray: 30; stroke-dashoffset: 30; transition: stroke-dashoffset .35s var(--ease); }
+  .copy .icon-copy { transition: opacity .2s; }
+  .copy:global(.is-done) .icon-copy { opacity: 0; }
+  .copy:global(.is-done) .icon-tick { stroke-dashoffset: 0; }
+</style>

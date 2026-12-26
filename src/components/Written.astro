@@ -1,0 +1,46 @@
+---
+// The written résumé on its sheet, signed at the bottom. effects/paper.ts draws the lines and the signature.
+import Sheet from './Sheet.astro';
+import { loadContent } from '../lib/content';
+import { plotSvg } from '../lib/hershey';
+
+const { person } = loadContent();
+const file = `${person.name.replace(/\s+/g, '-')}-resume.pdf`;
+---
+<section class="written" id="written">
+  <div class="wrap page" data-paper>
+    <div class="tools no-print">
+      <a class="btn small" href="/resume.pdf" download={file}>Download PDF</a>
+      <button class="btn ghost small" type="button" data-print hidden>Print</button>
+    </div>
+    <Sheet>
+      <div class="signature" data-signature aria-hidden="true"><Fragment set:html={plotSvg(person.name)} /></div>
+    </Sheet>
+  </div>
+</section>
+
+<script>
+  import '../effects/paper';
+</script>
+
+<style>
+  .written { padding-top: clamp(40px, 6vw, 88px); scroll-margin-top: 0; }
+  .page { max-width: 1080px; }
+  .tools { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-bottom: 16px; }
+  .signature { width: min(100%, 420px); margin: clamp(40px, 7cqi, 72px) 0 0 auto; color: var(--p1); }
+  .signature :global(svg) { width: 100%; height: auto; overflow: visible; stroke-width: 1.1; }
+  @media (max-width: 560px) { .tools { justify-content: center; } }
+
+  /* While effects/paper.ts is at work: a part that has not been reached yet has no line and no words. */
+  .page:global(.is-live) :global(.paper section)::before { scale: 0 1; }
+  .page:global(.is-live) :global(.paper section > *) { opacity: 0; translate: 0 10px; }
+  .page:global(.is-live) :global(.paper section.is-in)::before { scale: 1 1; transition: scale .9s var(--ease); }
+  .page:global(.is-live) :global(.paper section.is-in > *) { opacity: 1; translate: 0 0; transition: opacity .6s .18s, translate .7s .18s var(--ease); }
+  @media print {
+    .written { padding: 0; }
+    .page { width: 100%; max-width: none; }
+    .signature { display: none; }
+    .page:global(.is-live) :global(.paper section)::before { scale: 1 1 !important; }
+    .page:global(.is-live) :global(.paper section > *) { opacity: 1 !important; translate: none !important; }
+  }
+</style>
