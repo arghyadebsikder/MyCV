@@ -1,9 +1,9 @@
-// The portrait, resized when the site is built and served from /media/.
+// The portrait and the cover of the video, resized when the site is built and served from /media/.
 import path from 'node:path';
 import sharp from 'sharp';
 import { CONTENT_DIR, loadContent } from './content';
 
-const WIDTHS = [480, 960];
+const WIDTHS = [480, 960, 1600];
 
 // Served as AVIF, with WebP for browsers that cannot show AVIF.
 const FORMATS = { avif: { quality: 55, effort: 2 }, webp: { quality: 76, smartSubsample: true } };
@@ -27,8 +27,10 @@ export async function picture(name: string) {
 
 /** Every file that has to be made, for getStaticPaths. */
 export async function mediaFiles() {
-  const { photo } = loadContent().person;
-  return photo ? (await sizes(photo)).widths.map((width) => ({ params: { file: `${stem(photo)}-${width}` }, props: { name: photo, width } })) : [];
+  const { photo, videoCover } = loadContent().person;
+  const names = [...new Set([photo, videoCover].filter((name) => name !== undefined))];
+  const files = names.map(async (name) => (await sizes(name)).widths.map((width) => ({ params: { file: `${stem(name)}-${width}` }, props: { name, width } })));
+  return (await Promise.all(files)).flat();
 }
 
 export async function encode(name: string, width: number, format: keyof typeof FORMATS) {

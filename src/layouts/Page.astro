@@ -8,6 +8,7 @@ import '../styles/smooth-scroll.css';
 import tokens from '../styles/tokens.css?raw';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
+import ToTop from '../components/ToTop.astro';
 import { loadContent } from '../lib/content';
 import { pointerCss } from '../lib/pointer';
 
@@ -70,6 +71,7 @@ const image = here('/og/home.png');
       <slot />
     </main>
     <Footer />
+    <ToTop />
     <script>
       import '../effects/chrome';
     </script>

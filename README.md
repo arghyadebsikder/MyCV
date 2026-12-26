@@ -33,7 +33,7 @@ for its own domain. If you pushed before step 1, the first run fails; open it un
 |---|---|
 | Words, projects, results, skills, the video link | In the portfolio: `content/portfolio.json`, with its data form |
 | The PDF | In the portfolio: `public/resume.pdf` |
-| Portrait and tab icon | In the portfolio, with its data form |
+| Portrait, cover of the video and tab icon | In the portfolio, with its data form |
 | Layout and look | Here, in `src/` |
 | The address | `astro.config.mjs`, `public/robots.txt`, the custom domain on GitHub, and *Address of the CV website* in the portfolio's form |
 
@@ -48,8 +48,8 @@ from-portfolio/     copies of the portfolio's content; do not edit them here
 scripts/            brings those copies up to date before every build
 src/pages/          the page, "not found", the PDF, icons, share picture and sitemap
 src/layouts/        everything around the content
-src/components/     Opening (name and video), Written, Sheet (the résumé), Player, Header, Cord, Footer
-src/effects/        what moves: cord, theme, scrolling, video player, lines and signature
+src/components/     Opening (name and video), Written, Sheet (the résumé), Player, Header, Cord, Footer, ToTop
+src/effects/        what moves: cord, theme, scrolling, video player, lines and signature, back to the top
 src/lib/            reading the content, pictures, pen letters
 src/styles/         colours, sizes, letters, buttons
 tests/              builds with real, little and extra content

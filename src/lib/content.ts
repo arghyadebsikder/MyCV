@@ -8,7 +8,7 @@ export interface Content {
   updated: string;
   person: {
     name: string; nameBangla?: string; tagline: string; email: string;
-    location?: string; university?: string; photo?: string; videoResume?: string;
+    location?: string; university?: string; photo?: string; videoResume?: string; videoCover?: string;
   };
   site: { url: string; logo?: string; cvUrl?: string };
   education: (Item & { title: string; place: string; period?: string; detail?: string })[];

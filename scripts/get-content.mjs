@@ -35,7 +35,7 @@ try {
   } else {
     // Everything is read before anything is written, so the copy is never half old and half new.
     const files = [['portfolio.json', json], ['resume.pdf', await read('public/resume.pdf')]];
-    for (const name of new Set([data.person.photo, data.site.logo].filter(Boolean))) {
+    for (const name of new Set([data.person.photo, data.person.videoCover, data.site.logo].filter(Boolean))) {
       if (path.basename(name) !== name) throw new Error(`"${name}" is not the name of a picture`);
       files.push([`images/${name}`, await read(`content/images/${name}`)]);
     }
