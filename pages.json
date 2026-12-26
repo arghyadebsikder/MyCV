@@ -1,8 +1,8 @@
 {
   "portfolioOpen": false,
   "pages": [
-    { "path": "/", "video": "https://youtu.be/SrfCk2Y3UO8", "thumbnail": "academic" },
-    { "path": "/academic/", "video": "https://youtu.be/SrfCk2Y3UO8", "thumbnail": "academic" },
+    { "path": "/", "video": "https://youtu.be/VTBv2bdU4QM", "thumbnail": "academic" },
+    { "path": "/academic/", "video": "https://youtu.be/VTBv2bdU4QM", "thumbnail": "academic" },
     { "path": "/general/", "video": "https://youtu.be/GYfmiySQSww", "thumbnail": "general" },
     { "path": "/onestudentonelaptop/", "video": "https://youtu.be/_hsmWgRZQCk", "thumbnail": "onestudentonelaptop" }
   ]

@@ -8,8 +8,8 @@ The same résumé stands at these addresses. They differ only in the video and i
 
 | Address | Video |
 |---|---|
-| arghyadeb.cv, which opens the academic one | <https://youtu.be/SrfCk2Y3UO8> |
-| arghyadeb.cv/academic | <https://youtu.be/SrfCk2Y3UO8> |
+| arghyadeb.cv, which opens the academic one | <https://youtu.be/VTBv2bdU4QM> |
+| arghyadeb.cv/academic | <https://youtu.be/VTBv2bdU4QM> |
 | arghyadeb.cv/general | <https://youtu.be/GYfmiySQSww> |
 | arghyadeb.cv/onestudentonelaptop | <https://youtu.be/_hsmWgRZQCk> |
 
