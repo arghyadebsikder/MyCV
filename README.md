@@ -49,7 +49,7 @@ scripts/            brings those copies up to date before every build
 src/pages/          the page, "not found", the PDF, icons, share picture and sitemap
 src/layouts/        everything around the content
 src/components/     Opening (name and video), Written, Sheet (the résumé), Player, Header, Cord, Footer, ToTop
-src/effects/        what moves: cord, theme, scrolling, video player, lines and signature, back to the top
+src/effects/        what moves: cord, theme (shared with the portfolio and other open tabs), scrolling, video player, lines and signature, back to the top
 src/lib/            reading the content, pictures, pen letters
 src/styles/         colours, sizes, letters, buttons
 tests/              builds with real, little and extra content
