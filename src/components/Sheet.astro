@@ -16,7 +16,7 @@ const onPortfolio = (path: string) => link(portfolio(path));
     {person.nameBangla && <p class="bangla" lang="bn">{person.nameBangla}</p>}
     <p class="tag">{person.tagline}</p>
     <p>
-      <a href={`mailto:${person.email}`}>{person.email}</a>{person.location && <>, {person.location}</>}
+      <a href={`mailto:${person.email}`}>{person.email}</a>{person.location && <><br />{person.location}</>}
     </p>
     <ul class="links">
       <li><a {...onPortfolio('/')}>{site.url.replace(/^https?:\/\//, '')}</a></li>
