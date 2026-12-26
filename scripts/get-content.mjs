@@ -1,9 +1,9 @@
 // Brings the content of the CV from the portfolio into from-portfolio/. Runs by itself before "npm run dev" and
 // "npm run build".
 //
-// On your computer it reads the portfolio folder next to this one. On GitHub, where that folder does not exist, it
-// reads the portfolio's repository. If neither can be read, or it is older than what is here, the copy that is
-// already in from-portfolio/ stays.
+// It reads the portfolio folder next to this one; on GitHub, the workflow puts one in place. Where there is no such
+// folder it reads the portfolio's repository. If neither can be read, or it is older than what is here, the copy that
+// is already in from-portfolio/ stays.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

@@ -56,8 +56,8 @@ tests/              builds with real, little and extra content
 .github/workflows/  publishes the website
 ```
 
-The content comes from the folder `portfolio` next to this one. Where that folder does not exist, as on GitHub, it comes
-from the portfolio's repository. If neither can be read, the copy in `from-portfolio/` is used.
+The content comes from the folder `portfolio` next to this one. On GitHub, the workflow downloads the portfolio's repository
+for it. If the portfolio cannot be read, the copy in `from-portfolio/` is used.
 
 ## Commands
 
