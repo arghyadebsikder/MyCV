@@ -1,5 +1,5 @@
 {
-  "portfolioOpen": false,
+  "portfolioOpen": true,
   "pages": [
     { "path": "/", "video": "https://youtu.be/VTBv2bdU4QM", "thumbnail": "academic" },
     { "path": "/academic/", "video": "https://youtu.be/VTBv2bdU4QM", "thumbnail": "academic" },

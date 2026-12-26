@@ -33,13 +33,13 @@ test('the real content', () => {
 });
 
 test('every page is the same résumé with its own video', () => {
-  const { pages } = JSON.parse(fs.readFileSync(path.join(top, 'pages.json'), 'utf8'));
+  const { pages, portfolioOpen } = JSON.parse(fs.readFileSync(path.join(top, 'pages.json'), 'utf8'));
   build('pages', real);
   const plain = pages.map(({ path: address, video }) => {
     const html = fs.readFileSync(path.join(work, 'pages/dist', address, 'index.html'), 'utf8');
     const id = video.split('/').pop();
     assert.ok(html.includes(`data-player="${id}"`), `${address} plays ${id}`);
-    assert.ok(!/<a [^>]*arghya\.online/.test(html), 'no link to a portfolio that is closed');
+    assert.equal(/<a [^>]*arghya\.online/.test(html), portfolioOpen, 'links to the portfolio only while it is open');
     return html.replaceAll(id, '').replace(/<picture[^]*?<\/picture>/, '').replaceAll(`"${address}`, '"/').replaceAll(`arghyadeb.cv${address}`, 'arghyadeb.cv/');
   });
   for (const html of plain) assert.equal(html, plain[0]);

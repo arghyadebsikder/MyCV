@@ -48,13 +48,7 @@ for its own domain. If you pushed before step 1, the first run fails; open it un
 | Layout and look | Here, in `src/` |
 | The address | `astro.config.mjs`, `public/robots.txt`, the custom domain on GitHub, and *Address of the CV website* in the portfolio's form |
 
-### While the portfolio is closed
-
-www.arghya.online sends every visitor here for now. So `"portfolioOpen"` in `pages.json` is `false`, which leaves out every link to
-the portfolio; they would only lead back here. To open the portfolio again:
-
-1. In the portfolio, delete the `redirects` part of `vercel.json` (and the comma before it), then commit and push.
-2. Here, set `"portfolioOpen"` to `true` in `pages.json`, then commit and push.
+`"portfolioOpen": false` in `pages.json` leaves out every link to the portfolio, for a time when www.arghya.online should not be visited.
 
 After every push the website is built and published again, in about two minutes. It also rebuilds every night at 03:17, Dhaka time,
 to pick up changes in the portfolio. To have a change online at once: *Actions*, *Publish*, *Run workflow*.
@@ -63,7 +57,7 @@ GitHub switches the nightly run off after 60 days without a push here; the *Acti
 ## Where things are
 
 ```
-pages.json          the addresses, their videos, and whether the portfolio is open
+pages.json          the addresses, their videos, and whether to link to the portfolio
 thumbnails/         the covers of the videos, named after the pages
 from-portfolio/     copies of the portfolio's content; do not edit them here
 scripts/            brings those copies up to date before every build
