@@ -14,12 +14,14 @@ after(() => fs.rmSync(work, { recursive: true, force: true }));
 const real = JSON.parse(fs.readFileSync(path.join(top, 'from-portfolio/portfolio.json'), 'utf8'));
 const node = (args, env) => spawnSync(process.execPath, args, { cwd: top, encoding: 'utf8', env: { ...process.env, CV_OFFLINE: '1', ...env } });
 
-function build(name, data) {
+function build(name, data, pages) {
   const content = path.join(work, name, 'content');
   const out = path.join(work, name, 'dist');
   fs.cpSync(path.join(top, 'from-portfolio'), content, { recursive: true });
   fs.writeFileSync(path.join(content, 'portfolio.json'), JSON.stringify(data));
-  const run = node(['node_modules/astro/bin/astro.mjs', 'build'], { CV_CONTENT_DIR: content, CV_OUT_DIR: out });
+  const list = path.join(work, name, 'pages.json');
+  fs.writeFileSync(list, JSON.stringify(pages ?? JSON.parse(fs.readFileSync(path.join(top, 'pages.json'), 'utf8'))));
+  const run = node(['node_modules/astro/bin/astro.mjs', 'build'], { CV_CONTENT_DIR: content, CV_OUT_DIR: out, CV_PAGES: list });
   assert.equal(run.status, 0, `${run.stdout}${run.stderr}`.slice(-1500));
   for (const file of ['index.html', '404.html', 'resume.pdf', 'sitemap.xml', 'og/home.png', 'icon-96.png']) assert.ok(fs.existsSync(path.join(out, file)), `${file} was not built`);
   return fs.readFileSync(path.join(out, 'index.html'), 'utf8');
@@ -30,8 +32,22 @@ test('the real content', () => {
   for (const p of real.projects.filter((x) => !x.hidden)) assert.ok(html.includes(p.title), p.title);
 });
 
+test('every page is the same résumé with its own video', () => {
+  const { pages } = JSON.parse(fs.readFileSync(path.join(top, 'pages.json'), 'utf8'));
+  build('pages', real);
+  const plain = pages.map(({ path: address, video }) => {
+    const html = fs.readFileSync(path.join(work, 'pages/dist', address, 'index.html'), 'utf8');
+    const id = video.split('/').pop();
+    assert.ok(html.includes(`data-player="${id}"`), `${address} plays ${id}`);
+    assert.ok(!/<a [^>]*arghya\.online/.test(html), 'no link to a portfolio that is closed');
+    return html.replaceAll(id, '').replace(/<picture[^]*?<\/picture>/, '').replaceAll(`"${address}`, '"/').replaceAll(`arghyadeb.cv${address}`, 'arghyadeb.cv/');
+  });
+  for (const html of plain) assert.equal(html, plain[0]);
+});
+
 test('only a name, a line and an email', () => {
-  const html = build('little', { version: 2, updated: '2026-01-01', person: { name: 'A Person', tagline: 'Short line.', email: 'a@example.com' }, site: { url: 'https://example.com' } });
+  const html = build('little', { version: 2, updated: '2026-01-01', person: { name: 'A Person', tagline: 'Short line.', email: 'a@example.com' }, site: { url: 'https://example.com' } }, { portfolioOpen: true, pages: [{ path: '/' }] });
+  assert.ok(html.includes('href="https://example.com"'), 'the portfolio is open, so there are links to it');
   assert.ok(!html.includes('data-player='), 'no video, no player');
   assert.ok(!html.includes('>Projects<'), 'no projects, no heading');
 });

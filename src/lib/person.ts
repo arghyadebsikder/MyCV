@@ -3,6 +3,7 @@
 import { loadContent } from './content';
 import { portfolio } from './link';
 import { picture } from './media';
+import { portfolioOpen } from './pages';
 
 export async function personData(description: string) {
   const { person, site, education, languages, skills, links, profiles } = loadContent();
@@ -13,7 +14,7 @@ export async function personData(description: string) {
     alternateName: person.nameBangla || undefined,
     description,
     email: `mailto:${person.email}`,
-    url: site.url,
+    url: portfolioOpen ? site.url : import.meta.env.SITE,
     image: person.photo ? new URL((await picture(person.photo)).src, import.meta.env.SITE).href : undefined,
     alumniOf: education.filter((e) => /university/i.test(e.place)).map((e) => ({ '@type': 'CollegeOrUniversity', name: e.place })),
     address: person.location || undefined,

@@ -3,18 +3,23 @@
 import Cord from './Cord.astro';
 import { loadContent } from '../lib/content';
 import { link } from '../lib/link';
+import { loadPages, portfolioOpen } from '../lib/pages';
 
+interface Props { path: string }
 const { person, site } = loadContent();
+const pages = loadPages();
+// The menu stays on the page it is on. "Not found" leads to the first page.
+const page = pages.find((p) => p.path === Astro.props.path) ?? pages[0];
 const items = [
-  ...(person.videoResume ? [{ label: 'Video', href: '/#video' }] : []),
-  { label: 'Résumé', href: '/#written' },
-  { label: 'Portfolio', href: site.url },
+  ...(page.video ? [{ label: 'Video', href: `${page.path}#video` }] : []),
+  { label: 'Résumé', href: `${page.path}#written` },
+  ...(portfolioOpen ? [{ label: 'Portfolio', href: site.url }] : []),
   { label: 'Contact', href: '#contact' },
 ];
 ---
 <header class="head" data-head>
   <div class="wrap head-row">
-    <a class="brand" href="/">{person.name}</a>
+    <a class="brand" href={page.path}>{person.name}</a>
     <nav class="menu" id="menu" aria-label="Main">
       <ul>
         {items.map((item, i) => <li style={`--i:${i}`}><a {...link(item.href)}>{item.label}</a></li>)}

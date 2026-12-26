@@ -1,15 +1,18 @@
-// The portrait and the cover of the video, resized when the site is built and served from /media/.
+// The portrait and the covers of the videos, resized when the site is built and served from /media/.
 import path from 'node:path';
 import sharp from 'sharp';
 import { CONTENT_DIR, loadContent } from './content';
+import { COVERS, loadPages } from './pages';
 
 const WIDTHS = [480, 960, 1600];
 
 // Served as AVIF, with WebP for browsers that cannot show AVIF.
 const FORMATS = { avif: { quality: 55, effort: 2 }, webp: { quality: 76, smartSubsample: true } };
 
-export const imagePath = (name: string) => path.join(CONTENT_DIR, 'images', name);
-const stem = (name: string) => name.replace(/\./g, '_');
+/** Covers of single pages are in thumbnails/, everything else comes from the portfolio. */
+export const imagePath = (name: string) =>
+  name.startsWith('thumbnails/') ? path.join(COVERS, name.slice('thumbnails/'.length)) : path.join(CONTENT_DIR, 'images', name);
+const stem = (name: string) => name.replace(/[./]/g, '_');
 
 async function sizes(name: string) {
   const meta = await sharp(imagePath(name)).metadata();
@@ -27,8 +30,7 @@ export async function picture(name: string) {
 
 /** Every file that has to be made, for getStaticPaths. */
 export async function mediaFiles() {
-  const { photo, videoCover } = loadContent().person;
-  const names = [...new Set([photo, videoCover].filter((name) => name !== undefined))];
+  const names = [...new Set([loadContent().person.photo, ...loadPages().map((p) => p.cover)].filter((name) => name !== undefined))];
   const files = names.map(async (name) => (await sizes(name)).widths.map((width) => ({ params: { file: `${stem(name)}-${width}` }, props: { name, width } })));
   return (await Promise.all(files)).flat();
 }

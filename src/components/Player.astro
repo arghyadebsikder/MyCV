@@ -5,14 +5,14 @@ import { loadContent } from '../lib/content';
 import { pattern } from '../lib/pattern';
 import { youtubeId } from '../lib/format';
 import { link } from '../lib/link';
-import { picture } from '../lib/media';
+import { picture as sized } from '../lib/media';
 
-interface Props { url: string; title: string }
-const { url, title } = Astro.props;
+interface Props { url: string; title: string; picture?: string }
+const { url, title, picture } = Astro.props;
 const { person } = loadContent();
 const id = youtubeId(url);
-const cover = person.videoCover ? await picture(person.videoCover) : null;
-const face = !cover && person.photo ? await picture(person.photo) : null;
+const cover = picture ? await sized(picture) : null;
+const face = !cover && person.photo ? await sized(person.photo) : null;
 const SIZES = '(min-width: 1440px) 723px, (min-width: 961px) 51vw, (min-width: 704px) 640px, 92vw'; // how wide the player is on the page
 const SPEEDS = [1, 1.25, 1.5, 2, 0.75];
 // YouTube makes the last decision, by the size of the frame and the connection, so these are upper limits.

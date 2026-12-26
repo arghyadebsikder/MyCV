@@ -4,6 +4,8 @@ import Player from './Player.astro';
 import { loadContent } from '../lib/content';
 import { plot } from '../lib/hershey';
 
+interface Props { video?: string; cover?: string }
+const { video, cover } = Astro.props;
 const { person } = loadContent();
 const file = `${person.name.replace(/\s+/g, '-')}-resume.pdf`;
 const [first, ...rest] = person.name.split(' ');
@@ -24,7 +26,7 @@ let at = 0;
 const timed = strokes.map((s) => { const start = at / total; at += s.len; return { ...s, start, share: s.len / total }; });
 ---
 <section class="opening no-print">
-  <div class:list={['wrap', 'grid', { alone: !person.videoResume }]}>
+  <div class:list={['wrap', 'grid', { alone: !video }]}>
     <div class="who">
       <h1><span>{first}</span> <span>{rest.join(' ')}</span></h1>
       <p class="kind">
@@ -35,8 +37,8 @@ const timed = strokes.map((s) => { const start = at / total; at += s.len; return
       </p>
       <p class="tagline">{person.tagline}</p>
     </div>
-    {person.videoResume && (
-      <div class="film" id="video"><Player url={person.videoResume} title="Video résumé" /></div>
+    {video && (
+      <div class="film" id="video"><Player url={video} title="Video résumé" picture={cover} /></div>
     )}
     <div class="actions">
       <a class="btn" href="#written">Read my résumé</a>

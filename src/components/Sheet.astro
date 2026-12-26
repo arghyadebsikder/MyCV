@@ -3,6 +3,7 @@
 import { loadContent } from '../lib/content';
 import { dateFor, formatDate, sentenceList } from '../lib/format';
 import { link, portfolio } from '../lib/link';
+import { portfolioOpen } from '../lib/pages';
 import { judges } from '../lib/solved';
 
 const { person, site, links, education, experience, projects, achievements, participation, skills, languages } = loadContent();
@@ -19,7 +20,7 @@ const onPortfolio = (path: string) => link(portfolio(path));
       <a href={`mailto:${person.email}`}>{person.email}</a>{person.location && <><br />{person.location}</>}
     </p>
     <ul class="links">
-      <li><a {...onPortfolio('/')}>{site.url.replace(/^https?:\/\//, '')}</a></li>
+      {portfolioOpen && <li><a {...onPortfolio('/')}>{site.url.replace(/^https?:\/\//, '')}</a></li>}
       {links.slice(0, 3).map((l) => <li><a {...link(l.url)}>{bare(l.url)}</a></li>)}
     </ul>
   </header>
@@ -39,7 +40,7 @@ const onPortfolio = (path: string) => link(portfolio(path));
       <ul>
         {projects.map((p) => (
           <li>
-            <strong><a {...onPortfolio(`/work/${p.id}/`)}>{p.title}</a></strong>
+            <strong>{portfolioOpen ? <a {...onPortfolio(`/work/${p.id}/`)}>{p.title}</a> : p.title}</strong>
             {p.summary && <span>{p.summary}</span>}
             {(p.tools?.length || p.role || p.team?.length) ? (
               <span class="muted">{[
@@ -57,7 +58,7 @@ const onPortfolio = (path: string) => link(portfolio(path));
     <section><h3 class="paper-part">Achievements</h3>
       <div>
         <ul class="short">{achievements.map((a) => <li><strong>{a.result}</strong><span>{a.title}, {formatDate(a.date, a.dateLabel)}</span></li>)}</ul>
-        <p class="more"><a {...onPortfolio('/achievements/')}>See the certificates</a></p>
+        {portfolioOpen && <p class="more"><a {...onPortfolio('/achievements/')}>See the certificates</a></p>}
       </div>
     </section>
   )}

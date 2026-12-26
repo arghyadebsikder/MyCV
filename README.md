@@ -4,6 +4,14 @@ The résumé of Arghya Deb Sikder (অর্ঘ্য দেব সিকদা�
 It has the look of the portfolio at [www.arghya.online](https://www.arghya.online) and takes its words from there, so you never
 write anything twice. Built with [Astro](https://astro.build), hosted for free on GitHub Pages.
 
+The same résumé stands at three addresses, each with its own video and its own cover:
+
+| Address | Video |
+|---|---|
+| arghyadeb.cv | <https://youtu.be/SrfCk2Y3UO8> |
+| arghyadeb.cv/general | <https://youtu.be/GYfmiySQSww> |
+| arghyadeb.cv/onestudentonelaptop | <https://youtu.be/_hsmWgRZQCk> |
+
 ## See it on your computer
 
 Double-click **`start-cv.bat`**. The first run installs what it needs, then your browser opens. From a terminal:
@@ -31,11 +39,21 @@ for its own domain. If you pushed before step 1, the first run fails; open it un
 
 | What | Where |
 |---|---|
-| Words, projects, results, skills, the video link | In the portfolio: `content/portfolio.json`, with its data form |
+| The addresses and their videos | Here, in `pages.json` |
+| The cover of each video | Here, in `thumbnails/`: `home`, `general` and `onestudentonelaptop` |
+| Words, projects, results, skills | In the portfolio: `content/portfolio.json`, with its data form |
 | The PDF | In the portfolio: `public/resume.pdf` |
-| Portrait, cover of the video and tab icon | In the portfolio, with its data form |
+| Portrait, tab icon, and the cover of a page that has none of its own | In the portfolio, with its data form |
 | Layout and look | Here, in `src/` |
 | The address | `astro.config.mjs`, `public/robots.txt`, the custom domain on GitHub, and *Address of the CV website* in the portfolio's form |
+
+### While the portfolio is closed
+
+www.arghya.online sends every visitor here for now. So `"portfolioOpen"` in `pages.json` is `false`, which leaves out every link to
+the portfolio; they would only lead back here. To open the portfolio again:
+
+1. In the portfolio, delete the `redirects` part of `vercel.json` (and the comma before it), then commit and push.
+2. Here, set `"portfolioOpen"` to `true` in `pages.json`, then commit and push.
 
 After every push the website is built and published again, in about two minutes. It also rebuilds every night at 03:17, Dhaka time,
 to pick up changes in the portfolio. To have a change online at once: *Actions*, *Publish*, *Run workflow*.
@@ -44,9 +62,11 @@ GitHub switches the nightly run off after 60 days without a push here; the *Acti
 ## Where things are
 
 ```
+pages.json          the addresses, their videos, and whether the portfolio is open
+thumbnails/         the covers of the videos, one for each address
 from-portfolio/     copies of the portfolio's content; do not edit them here
 scripts/            brings those copies up to date before every build
-src/pages/          the page, "not found", the PDF, icons, share picture and sitemap
+src/pages/          the résumé pages, "not found", the PDF, icons, share picture and sitemap
 src/layouts/        everything around the content
 src/components/     Opening (name and video), Written, Sheet (the résumé), Player, Header, Cord, Footer, ToTop
 src/effects/        what moves: cord, theme (shared with the portfolio and other open tabs), scrolling, video player, lines and signature, back to the top
