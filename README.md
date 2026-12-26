@@ -4,11 +4,12 @@ The résumé of Arghya Deb Sikder (অর্ঘ্য দেব সিকদা�
 It has the look of the portfolio at [www.arghya.online](https://www.arghya.online) and takes its words from there, so you never
 write anything twice. Built with [Astro](https://astro.build), hosted for free on GitHub Pages.
 
-The same résumé stands at three addresses, each with its own video and its own cover:
+The same résumé stands at these addresses. They differ only in the video and its cover:
 
 | Address | Video |
 |---|---|
-| arghyadeb.cv | <https://youtu.be/SrfCk2Y3UO8> |
+| arghyadeb.cv, which opens the academic one | <https://youtu.be/SrfCk2Y3UO8> |
+| arghyadeb.cv/academic | <https://youtu.be/SrfCk2Y3UO8> |
 | arghyadeb.cv/general | <https://youtu.be/GYfmiySQSww> |
 | arghyadeb.cv/onestudentonelaptop | <https://youtu.be/_hsmWgRZQCk> |
 
@@ -40,7 +41,7 @@ for its own domain. If you pushed before step 1, the first run fails; open it un
 | What | Where |
 |---|---|
 | The addresses and their videos | Here, in `pages.json` |
-| The cover of each video | Here, in `thumbnails/`: `home`, `general` and `onestudentonelaptop` |
+| The cover of each video | Here, in `thumbnails/`: `academic`, `general` and `onestudentonelaptop` |
 | Words, projects, results, skills | In the portfolio: `content/portfolio.json`, with its data form |
 | The PDF | In the portfolio: `public/resume.pdf` |
 | Portrait, tab icon, and the cover of a page that has none of its own | In the portfolio, with its data form |
@@ -63,7 +64,7 @@ GitHub switches the nightly run off after 60 days without a push here; the *Acti
 
 ```
 pages.json          the addresses, their videos, and whether the portfolio is open
-thumbnails/         the covers of the videos, one for each address
+thumbnails/         the covers of the videos, named after the pages
 from-portfolio/     copies of the portfolio's content; do not edit them here
 scripts/            brings those copies up to date before every build
 src/pages/          the résumé pages, "not found", the PDF, icons, share picture and sitemap
